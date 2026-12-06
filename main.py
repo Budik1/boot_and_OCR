@@ -181,6 +181,7 @@ def puli():
     qty_meat = meat_entry.get()
     if qty_meat:
         heroes.Activ.meat_qty = int(qty_meat)
+        meat_entry.delete(0, END)
     print(f'{qty_meat=}')
     station_master.option_task_money()
     change_values(info=False)

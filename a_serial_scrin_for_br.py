@@ -19,7 +19,6 @@ def energy_img():
     img_servis.tests_img_value_energy() для проверки наличия
     """
     pos_mark = find_img.find_station_master()
-    # name_create_img = 'img/test/token.png'
     # проверить видимость
     list_en = os.listdir(b_p.energy_task_value)
     print(c_t.tc_cyan('Проверка'))
@@ -61,14 +60,13 @@ def energy_img():
                 print('Это должна быть цифра')
         ask_create_token = input('Создать token ? (y/n): ')
         if ask_create_token == 'y':
-            path_img = b_p.dir_token
-            name_img_en = 'token.png'
+            name_img_en = p_i.token_png
         name_create_img = f'{path_img}{name_img_en}'
 
         e_line = 128 + (90 * (nam_line - 1))
-        e_line_1 = 128
-        e_line_2 = 128 + 90
-        e_line_3 = 128 + 90 + 90
+        # e_line_1 = 128
+        # e_line_2 = 128 + 90
+        # e_line_3 = 128 + 90 + 90
         x, y = pos_mark
         x += 450
         # ----------
@@ -92,10 +90,10 @@ def hero_img():
     """
     Для создания иконок героев
     name_create_img = путь сохранения
-    'img/test/token.png' путь тестовой картинки
+    p_i.token_png путь тестовой картинки
     :return:
     """
-    # name_create_img = 'img/temp/token.png'
+    # name_create_img = p_i.token_png
     name_create_img = 'img/default/person/hero_id/gady/her_gady.png'
     # name_create_img = 'img/person/hero_id/mara/her_mara.png'
     # name_create_img = 'img/person/hero_id/gavr/her_gavr.png'
@@ -131,23 +129,30 @@ def cr_station_master_img():
     :return:
     """
     test_img = 'token.png'
-
     img_dict = {
-        'img/default/station_master/energy_indicator/low_energy_label.png': (-274, -140, 320, 120, find_img.find_close()),
-        'img/station_master/any/work_b.png': (405, -6, 65, 29, find_img.find_station_master()),
-        'img/station_master/work_hour/work_30m.png': (250, 137, 160, 27, find_img.find_station_master()),
-        'img/station_master/work_hour/work_1h.png': (250, 194, 160, 25, find_img.find_station_master()),
-        'img/station_master/work_hour/work_2h.png': (250, 260, 160, 25, find_img.find_station_master()),
-        'img/station_master/work_hour/work_5h.png': (250, 260 + 65, 160, 25, find_img.find_station_master()),
-        'img/station_master/work_hour/work_8h.png': (250, 260 + 65 + 65, 160, 25, find_img.find_station_master()),
-        'img/default/station_master/numbers/event_patron_mark.png': (431, 353, 16, 16, find_img.find_station_master()),
-        'img/default/station_master/numbers/event_xp_mark.png': (486, 353, 16, 16, find_img.find_station_master()),
-        'img/default/station_master/numbers/patron_mark.png': (409, 352, 19, 19, find_img.find_station_master()),
-        'img/default/station_master/numbers/xp_mark.png': (477, 352, 19, 19, find_img.find_station_master()),
+        'img/default/station_master/energy_indicator/low_energy_label.png': (-274, -140, 320, 120),
+        'img/station_master/any/work_b.png': (405, -6, 65, 29),
 
+        'img/station_master/work_hour/work_30m.png': (250, 137, 160, 27),
+        'img/station_master/work_hour/work_1h.png': (250, 194, 160, 25),
+        'img/station_master/work_hour/work_2h.png': (250, 260, 160, 25),
+        'img/station_master/work_hour/work_5h.png': (250, 260 + 65, 160, 25),
+        'img/station_master/work_hour/work_8h.png': (250, 260 + 65 + 65, 160, 25),
+
+        'img/default/station_master/numbers/patron_mark.png': (409 - 65, 351, 19, 19),
+        'img/default/station_master/numbers/xp_mark.png': (477 - 61, 351, 19, 19),
+
+        'img/default/station_master/numbers/event_patron_mark.png': (431, 353, 16, 16),
+        'img/default/station_master/numbers/event_xp_mark.png': (486, 353, 16, 16),
+
+        'img/default/station_master/numbers/event2_patron_mark.png': (431, 353, 16, 16),
+        'img/default/station_master/numbers/event2_xp_mark.png': (486, 353, 16, 16),
+
+        'img/default/station_master/numbers/colon.png': (306, 356, 4, 16, ),
+        'img/default/station_master/any/meat.png': (-400, -64, 150, 30),
     }
-    name_create_img = 'img/default/station_master/numbers/xp_mark.png'
-    pos_start = img_dict[name_create_img][4]
+    name_create_img = 'img/default/station_master/numbers/event2_patron_mark.png'
+    pos_start = find_img.find_station_master()
 
     # # собственно создание снимка
 
@@ -156,7 +161,7 @@ def cr_station_master_img():
     y += img_dict[name_create_img][1]
     ask_m = input('Mouse ? (y/n) :')
     if ask_m == 'y':
-        tools.Mouse.move(pos=(x, y))
+        tools.Mouse.move(pos=(x, y), speed=1)
     # # найдем нижний угол
     x_demo, y_demo = x, y
     change_x = img_dict[name_create_img][2]
@@ -169,7 +174,7 @@ def cr_station_master_img():
         name_foto = f'{name_create_img}'
         fun.foto(path_name=name_foto, region=region_img)
     elif ask == 't':
-        name_foto = f'{b_p.dir_token}{test_img}'
+        name_foto = f'{p_i.token_png}'
         fun.foto(path_name=name_foto, region=region_img)
     else:
         name_foto = 'Фото не'
@@ -253,7 +258,7 @@ def cr_other_img():
         name_foto = f'{name_create_img}'
         fun.foto(path_name=name_foto, region=region_img)
     elif ask == 't':
-        name_foto = f'{b_p.dir_token}{test_img}'
+        name_foto = f'{p_i.token_png}'
         fun.foto(path_name=name_foto, region=region_img)
     else:
         name_foto = 'Фото не'
@@ -282,7 +287,7 @@ def cr_arena_img():
         'img/arena/overall/defeat_in_arena.png': (-96, -252, 153, 41, (), find_img.find_close()),
 
     }
-    test_img = baza.paths_img.token_png
+    test_img = p_i.token_png
 
     key = baza.paths_img.scroll_down_png
     pos_start = img_dict[key][5]
@@ -456,14 +461,14 @@ def event_entry_img():
         # 'img/person/change_hero/add_acc.png': (-88 , 31 + 148, 170, 30, (), person.activated_change_menu()),
 
     }
-    name_create_img = 'img/test/token.png'
+    name_create_img = p_i.token_png
 
     key = 'img/person/hero_id/gady/menu_acc_her_gadya.png'
     # key = 'img/person/change_hero/change_hero_mara.png'
     pos_start = img_dict[key][5]
 
     # # собственно создание снимка
-    if name_create_img == 'img/test/token.png':
+    if name_create_img == p_i.token_png:
         # показать привязку
         # fun.mouse_move(pos=(pos_start), speed=1)
         # найдем верхний угол
@@ -498,15 +503,18 @@ def event_entry_img():
     return
 
 
-os_action.rename_file(
-    sours='img/temp/token.png',
-    target='img/default/station_master/any/meat.png')
-# cr_other_img()
+# os_action.rename_file(
+#     sours=p_i.token_png,
+#     target='img/default/station_master/numbers/event2_patron_mark.png')
+
+# cr_station_master_img()
+
 # energy_img()
+
+# cr_other_img()
 # event_entry_img()
 # hero_img()
 # cr_arena_img()
-# cr_station_master_img()
 
 # task_img()
 # mob_id(name='name6_kikimora')

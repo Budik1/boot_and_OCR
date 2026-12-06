@@ -13,7 +13,6 @@ import heroes
 from tools import color_text as c_t
 from heroes import Hero, Activ
 
-
 conf_ = 0.95
 par_conf = 0.799
 conf_mobs = 0.99
@@ -21,11 +20,6 @@ energy_availability = 1
 number_tasks = 1
 variable = None
 target_name = 'smol'
-
-find = {
-    'name': 'def',
-    'name_kikimora': find_img.find_name6_kikimora(),
-}
 
 
 def wait_skip_battle_button():
@@ -73,7 +67,7 @@ def enemy_battle(prolong_=2.0, dog_activ=True, add_up=True, arena=False, tour=Fa
     cycle = True
     result = None
     phrase = ''
-    to_say = False # Поменять на True если фраза не пуста
+    to_say = False  # Поменять на True если фраза не пуста
     while not battle_end:
         if add_up:
             while not mob_identified and count_mob_identified <= 3:
@@ -140,8 +134,7 @@ def enemy_battle(prolong_=2.0, dog_activ=True, add_up=True, arena=False, tour=Fa
                         Hero.app_arachne(Activ.hero_activ)
                     ph1 = 'арахна'
                     ph2 = Hero.get_qty_arachne(Activ.hero_activ)
-                    ph3 = Hero.get_arachne_all_count(Activ.hero_activ)
-                    phrase = f'{ph2} {ph1} /{ph3}/ '
+                    phrase = f'{ph2} {ph1}'
                     to_say = True
                     print(c_t.tc_magenta(text=phrase))
                     fun.pr_in_file(text=phrase, mod_name=target_name)
@@ -153,12 +146,11 @@ def enemy_battle(prolong_=2.0, dog_activ=True, add_up=True, arena=False, tour=Fa
                     ph2 = Hero.get_report_wildman_now(Activ.hero_activ)
                     ph3 = Hero.get_wildman_all_count(Activ.hero_activ)
                     ph2_c = f'{str(ph2[0])}/{str(ph3)}'
-                    text_c = f'{c_t.tc_magenta(ph1)}, {c_t.tc_yellow(ph2_c)}' # , {c_t.tc_green(ph2[1])}
+                    text_c = f'{c_t.tc_magenta(ph1)}, {c_t.tc_yellow(ph2_c)}'  # , {c_t.tc_green(ph2[1])}
                     phrase = ph1 + str(ph2[0]) + ph2[1]
                     to_say = True
                     print(text_c)
                     fun.pr_in_file(text=phrase, mod_name=target_name)
-
 
                 if name6_kikimora and cycle:
                     cycle = False
@@ -289,7 +281,7 @@ def meat_ev():
     tools.Mouse.move_to_click(pos_click=close, z_p_k=0.5, message='нажал закрыть')
     meat_pos = find_img.find_meat()
     tools.Mouse.move_to_click(pos_click=meat_pos, message='нажал "съесть мясо"')
-
+    print(f'Осталось мяса: {heroes.Activ.meat_qty}')
 
 
 def press_en(*, task_number, pos, value_energy):  #
@@ -316,7 +308,6 @@ def press_en(*, task_number, pos, value_energy):  #
     if low_energy:
         if heroes.Activ.meat_qty:
             heroes.Activ.meat_qty -= 1
-            print(f'Осталось мяса {heroes.Activ.meat_qty}')
             meat_ev()
             tools.Mouse.move_to_click(pos_click=pos_clik, speed=0.4, z_p_k=0.2,
                                       message=f'нажал {task_number} задание')
@@ -398,7 +389,7 @@ def task_analysis(img1, img2, region):
     img1_alt_split[0] += 'event'
     img1_event1 = '.'.join(img1_alt_split)
 
-    img1_alt2_split=img1.split('.')
+    img1_alt2_split = img1.split('.')
     img1_alt2_split[0] += 'event2'
     img1_event2 = '.'.join(img1_alt2_split)
 
@@ -420,7 +411,7 @@ def task_analysis(img1, img2, region):
     variant2 = find_img.find_img_param(path_name=img2, confidence=conf_, region=region)
     img2_ev1 = os_action.check_folder_or_file(my_path=img2_event1)
     if img2_ev1 and not variant2:
-        variant2 = find_img.find_img_param(path_name=img2_event1,confidence=conf_, region=region)
+        variant2 = find_img.find_img_param(path_name=img2_event1, confidence=conf_, region=region)
     img2_ev2 = os_action.check_folder_or_file(my_path=img2_event2)
     if img2_ev2 and not variant2:
         variant2 = find_img.find_img_param(path_name=img2_event2, confidence=conf_, region=region)
@@ -439,7 +430,6 @@ def task_analysis(img1, img2, region):
         val_2 = None
     fun.log_with_caller(message='e')
     return val_1, val_2
-
 
 
 def station_task_list():

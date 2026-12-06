@@ -8,6 +8,7 @@ import find_img
 import os_action
 from tools import sounds
 import baza.baza_paths as b_p
+import baza.paths_img as p_i
 
 
 def cr_img_map_name():
@@ -108,14 +109,14 @@ def cr_name_id_station():
     print()
     names_list = [
         'img/default/tonelli/id_stations/s_Communist.png',
-        'img/default/tonelli/id_stations/s_Frunze.png',
+
         'img/default/tonelli/id_stations/s_Park_kr.png',
         'img/default/tonelli/id_stations/s_Park_ganza.png',
         'img/default/tonelli/id_stations/s_Polyanka.png',
         'img/default/tonelli/id_stations/s_Kuzneckiy.png',
         'img/default/tonelli/id_stations/s_Alexs.png',
 
-        'img/default/tonelli/id_stations/s_Kiev.png',
+
         'img/default/tonelli/id_stations/s_Park_ganza.png',
         'img/default/tonelli/id_stations/s_Park_kr.png',
         'img/default/tonelli/id_stations/s_Frunze.png',
@@ -136,11 +137,19 @@ def cr_name_id_station():
         'img/default/tonelli/id_stations/s_Tretyakov.png',
         'img/default/tonelli/id_stations/s_Kitay.png',
         'img/default/tonelli/id_stations/s_Turgenev.png',
+
+
+
+
+        'img/default/tonelli/id_stations/s_Kiev_a.png',
+        'img/default/tonelli/id_stations/s_Kiev.png',
+        'img/default/tonelli/id_stations/s_Frunze.png',
+
+        'img/default/tonelli/id_stations/s_Suxarev.png',
         'img/default/tonelli/id_stations/s_Prospekt.png',
         'img/default/tonelli/id_stations/s_Rizgskaya.png',
+        'img/default/tonelli/id_stations/s_Alexs.png',
         'img/default/tonelli/id_stations/s_VDNX.png',
-        'img/default/tonelli/id_stations/s_Suxarev.png',
-        'img/default/tonelli/id_stations/s_Kiev_a.png',
     ]
     test_img = 'img/temp/token.png'
     name_create_img = names_list[-1]
@@ -190,51 +199,53 @@ def check_img(*, name=None):
 
 
 def entry_img():
-    # name_create_img = 'img/tonelli/entry_station.png'
-    name_create_img = 'img/tonelli/attack.png'
-    # name_create_img = 'img/test/token.png'
+    # name_create_img = 'img/default/tonelli/entry_station.png'
+    # name_create_img = 'img/default/tonelli/attack.png'
+    name_create_img = p_i.token_png
     map_dict = {
-        'img/tonelli/entry_station.png': (-136, 278, 147, 21),
-        'img/tonelli/attack.png': (-116, 425, 106, 32),
+        'img/default/tonelli/entry_station.png': (-136, 278, 147, 21),
+        'img/default/tonelli/attack.png': (-116, 425, 106, 32),
     }
-    pos_start = fun.locCenterImg('img/tonelli/post.png')
+    pos_start = fun.locCenterImg('img/default/tonelli/post.png')
     # fun.Mouse.move(pos=pos_start, speed=1)
 
     # # собственно создание снимка
-    if name_create_img == 'img/test/token.png':
-        # показать привязку
-        key = 'img/tonelli/attack.png'
-        # найдем верхний угол
-        x, y = pos_start
-        x += map_dict[key][0]
-        y += map_dict[key][1]
-        # fun.Mouse.move(pos=(x, y), speed=1)
-        # # найдем нижний угол
-        x_demo, y_demo = x, y
-        change_x = map_dict[key][2]
-        change_y = map_dict[key][3]
-        x_demo += change_x
-        y_demo += change_y
-        # fun.Mouse.move(pos=(x_demo, y_demo), show=show_move)
+    ask1 = input('Задавать все вопросы? (y/n) :')
+    test_img = 'img/temp/token.png'
+    path_img = b_p.map_item
+    name_create_img = f'img/default/tonelli/entry_station.png'
+    print()
+    print(name_create_img)
+    print()
+    x, y = pos_start
+    # tools.Mouse.move(pos=(x, y), speed=1, show=show_move)
+    x += map_dict[name_create_img][0]
+    y += map_dict[name_create_img][1]
+
+    # # найдем нижний угол
+    x_demo, y_demo = x, y
+    change_x = map_dict[name_create_img][2]
+    change_y = map_dict[name_create_img][3]
+    x_demo += change_x
+    y_demo += change_y
+    q = 't'
+    if ask1 == 'y':
+        ask_m = input('Mouse ? (y/n) :')
+        if ask_m == 'y':
+            tools.Mouse.move(pos=(x, y))
+        print(name_create_img)
+        q = input(f" сохранить?(y/n) Или сделать {test_img} (t): ")
+    if q == 'y':
         fun.foto(f'{name_create_img}', (x, y, change_x, change_y))
         print(f'{name_create_img} сделано')
+    elif q == 't':
+        if ask1 != 'y':
+            tools.Mouse.move(pos=(x, y))
+        fun.foto(f'{test_img}', (x, y, change_x, change_y))
+        print(f'{test_img} сделано')
     else:
-        x, y = pos_start
-        x += map_dict[name_create_img][0]
-        y += map_dict[name_create_img][1]
-        # # найдем нижний угол
-        x_demo, y_demo = x, y
-        change_x = map_dict[name_create_img][2]
-        change_y = map_dict[name_create_img][3]
-        x_demo += change_x
-        y_demo += change_y
-        q = input(f"{name_create_img}сохранить? (y/n): ")
-        if q == 'y':
-            fun.foto(f'{name_create_img}', (x, y, change_x, change_y))
-            print(f'{name_create_img} сделано')
-        else:
-            pass
-    sounds.sound_vic()
+        pass
+
     return
 
 
@@ -342,8 +353,12 @@ def check_k_img():
 
 
 # cr_img_map_name()
+# entry_img()
+
 # cr_name_id_station()
-os_action.rename_file(sours='img/temp/token.png', target='img/default/tonelli/id_stations/s_Kiev_a.png')
+os_action.rename_file(sours='img/temp/token.png',
+                      target='img/default/tonelli/id_stations/s_VDNX.png')
+
 # check_img(name='img/default/tonelli/id_stations/s_Tver.png')
 # check_k_img()
 # check_id_img()
