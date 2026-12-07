@@ -284,12 +284,13 @@ def traffic_on_the_map(stan: list) -> None:
     open_map()
     # sleep(1 * 2)
     ev_map = stan[3]
+    print(ev_map, stan[0])
     fun.my_log_file(f'ev_map = {ev_map}')
     # find_img.find_name_param
     next_station = find_img.find_img_param(path_name=stan[1], confidence=0.84)
+    # q = input('Next')
     fun.my_log_file(f'pos_stan = {next_station}, stan[1] = {stan[1]}')
     if ev_map == 'стрелка север' and next_station is None:
-
         pos_click = find_img.find_mark_sever()
         fun.my_log_file(f'pos_click = {pos_click}, нажал на стрелку "север"')
         tools.Mouse.move_to_click(pos_click=pos_click, speed=0.1, z_p_k=0.1)
@@ -301,6 +302,7 @@ def traffic_on_the_map(stan: list) -> None:
     elif ev_map == 'стрелка юг' and next_station is None:
 
         pos_click = find_img.find_mark_yug()
+        print(pos_click)
         fun.my_log_file(f'pos_click = {pos_click}, нажал на стрелку "юг"')
         tools.Mouse.move_to_click(pos_click=pos_click, speed=0.1, z_p_k=0.1)
 

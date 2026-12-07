@@ -104,6 +104,11 @@ def cr_name_id_station():
     Добавить название файла в конец списка.
     Создать(заменить) файл
            """
+    check_id_img()
+    q = input('Опознана? (y/n): ')
+    if q == 'y':
+        return
+
     print()
     print(' Start "cr_name_id_station()"')
     print()
@@ -111,17 +116,13 @@ def cr_name_id_station():
         'img/default/tonelli/id_stations/s_Communist.png',
 
         'img/default/tonelli/id_stations/s_Park_kr.png',
-        'img/default/tonelli/id_stations/s_Park_ganza.png',
         'img/default/tonelli/id_stations/s_Polyanka.png',
         'img/default/tonelli/id_stations/s_Kuzneckiy.png',
         'img/default/tonelli/id_stations/s_Alexs.png',
 
-
         'img/default/tonelli/id_stations/s_Park_ganza.png',
         'img/default/tonelli/id_stations/s_Park_kr.png',
         'img/default/tonelli/id_stations/s_Frunze.png',
-        'img/default/tonelli/id_stations/s_Sport.png',
-        'img/default/tonelli/id_stations/s_Univer.png',
         'img/default/tonelli/id_stations/s_Pr-kt_Vernadskogo.png',
         'img/default/tonelli/id_stations/s_Novokuznec.png',
         'img/default/tonelli/id_stations/s_Teatr.png',
@@ -138,9 +139,6 @@ def cr_name_id_station():
         'img/default/tonelli/id_stations/s_Kitay.png',
         'img/default/tonelli/id_stations/s_Turgenev.png',
 
-
-
-
         'img/default/tonelli/id_stations/s_Kiev_a.png',
         'img/default/tonelli/id_stations/s_Kiev.png',
         'img/default/tonelli/id_stations/s_Frunze.png',
@@ -150,9 +148,25 @@ def cr_name_id_station():
         'img/default/tonelli/id_stations/s_Rizgskaya.png',
         'img/default/tonelli/id_stations/s_Alexs.png',
         'img/default/tonelli/id_stations/s_VDNX.png',
+
+        'img/default/tonelli/id_stations/s_Sport.png',
+        'img/default/tonelli/id_stations/s_Univer.png',
     ]
+    l = ['s_Pr-kt_Vernadskogo', 's_Univer', 's_Sport', 's_Frunze',
+         's_Park_kr', 's_Park_ganza', 's_Kiev', 's_Kiev_a',
+         's_Kropotkin', 's_Biblioteka', 's_Borov', 's_Polyanka',
+         's_Chekhov', 's_Cvetnoy', 's_Pushkin', 's_Kuzneckiy',
+         's_Tver', 's_Teatr', 's_Novokuznec', 's_Pavelec',
+         's_Pavelec_g', 's_Tretyakov', 's_Kitay', 's_Turgenev',
+         's_Suxarev', 's_Prospekt', 's_Rizgskaya', '',
+         '', '', '', '',
+         ]
     test_img = 'img/temp/token.png'
-    name_create_img = names_list[-1]
+    test_img2 = 'img/temp/token2.png'
+    # name_create_img = names_list[-1]
+    create_img = input('Название станции: ')
+    name_create_img = f'img/default/tonelli/id_stations/{create_img}.png'
+    print(name_create_img)
     show_move = False
     pos_start = find_img.find_info()
     # показать привязку
@@ -170,17 +184,12 @@ def cr_name_id_station():
     y_demo += change_y
     tools.Mouse.move(pos=(x_demo, y_demo), show=show_move)
     # # собственно создание снимка
-    q = input(f"{name_create_img} сохранить?(y/n) Или сделать {test_img} (t): ")
-    if q == 'y':
-        fun.foto(path_name=name_create_img, region=(x, y, change_x, change_y))
-        pos = fun.locCenterImg(f'{name_create_img}')
-        tools.Mouse.move(pos=pos, show=show_move)
-        print(f'{name_create_img} сделано')
-    elif q == 't':
-        fun.foto(path_name=test_img, region=(x, y, change_x, change_y))
-        print(f'{test_img} сделано')
-    else:
-        pass
+    fun.foto(path_name=test_img, region=(x, y, change_x, change_y))
+    fun.foto(path_name=name_create_img, region=(x, y, change_x, change_y))
+    fun.foto(path_name=test_img2, region=(x, y, change_x, change_y))
+    print(f'{test_img} сделано')
+    print(f'{name_create_img} сделано')
+
     return
 
 
@@ -254,6 +263,7 @@ def check_id_img():
     print(' Start "check_id_img()"')
     print()
     names_list = [
+        'img/default/tonelli/id_stations/s_Kiev_a.png',
         'img/default/tonelli/id_stations/s_Communist.png',
         'img/default/tonelli/id_stations/s_Frunze.png',
         'img/default/tonelli/id_stations/s_Park_kr.png',
@@ -275,10 +285,6 @@ def check_id_img():
         'img/default/tonelli/id_stations/s_Rizgskaya.png',
         'img/default/tonelli/id_stations/s_Alexs.png',
         'img/default/tonelli/id_stations/s_VDNX.png',
-        'img/default/tonelli/id_stations/s_Kiev.png',
-        'img/default/tonelli/id_stations/s_Park_ganza.png',
-        'img/default/tonelli/id_stations/s_Park_kr.png',
-        'img/default/tonelli/id_stations/s_Frunze.png',
         'img/default/tonelli/id_stations/s_Sport.png',
         'img/default/tonelli/id_stations/s_Univer.png',
         'img/default/tonelli/id_stations/s_Pr-kt_Vernadskogo.png',
@@ -291,7 +297,7 @@ def check_id_img():
     conf = 0.
     check_pos_id = None
     for name_img in names_list:
-        check_pos = fun.locCenterImg(name_img=name_img)
+        check_pos = fun.locCenterImg(name_img=name_img, confidence=0.99)
         if check_pos:
             print(name_img)
             tools.Mouse.move(pos=check_pos, speed=1)
@@ -300,7 +306,7 @@ def check_id_img():
             pass
     if not check_pos_id:
         print('No check id')
-    return
+    return check_pos_id
 
 
 def check_k_img():
@@ -350,14 +356,20 @@ def check_k_img():
             tools.Mouse.move(pos=check_pos, speed=1)
             pos_start = find_img.find_station_exit()
             tools.Mouse.move(pos=pos_start)
+    return
+
+
+def rename():
+    tar = input('target=')
+    os_action.rename_file(sours='img/temp/token2.png',
+                          target=tar)
 
 
 # cr_img_map_name()
 # entry_img()
 
-# cr_name_id_station()
-os_action.rename_file(sours='img/temp/token.png',
-                      target='img/default/tonelli/id_stations/s_VDNX.png')
+cr_name_id_station()
+# rename()
 
 # check_img(name='img/default/tonelli/id_stations/s_Tver.png')
 # check_k_img()
