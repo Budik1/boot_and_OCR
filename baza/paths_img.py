@@ -132,3 +132,4 @@ s_Pavelec_g_png = 'img/default/tonelli/id_stations/s_Pavelec_g.png'
 
 
 token_png = f'{b_p.dir_token}token.png'
+token1_png = f'{b_p.dir_token}token1.png'

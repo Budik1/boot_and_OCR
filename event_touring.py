@@ -284,7 +284,7 @@ def traffic_on_the_map(stan: list) -> None:
     open_map()
     # sleep(1 * 2)
     ev_map = stan[3]
-    print(ev_map, stan[0])
+    # print(ev_map, stan[0])
     fun.my_log_file(f'ev_map = {ev_map}')
     # find_img.find_name_param
     next_station = find_img.find_img_param(path_name=stan[1], confidence=0.84)

@@ -235,7 +235,7 @@ def cr_other_img():
         'img/default/station_master/any/meat.png':(-400, -64, 150, 30, find_img.find_close()),
         p_i.close_png: (0, 0, 0, 0,find_img.find_scroll_down() )
     }
-    name_create_img = 'img/default/station_master/any/meat.png'
+    name_create_img = 'img/default/overall/klan.png'
     pos_start = img_dict[name_create_img][4]
 
     # # собственно создание снимка
@@ -259,7 +259,9 @@ def cr_other_img():
         fun.foto(path_name=name_foto, region=region_img)
     elif ask == 't':
         name_foto = f'{p_i.token_png}'
+        name1_foto = f'{p_i.token1_png}'
         fun.foto(path_name=name_foto, region=region_img)
+        fun.foto(path_name=name1_foto, region=region_img)
     else:
         name_foto = 'Фото не'
 
@@ -505,7 +507,7 @@ def event_entry_img():
 
 # os_action.rename_file(
 #     sours=p_i.token_png,
-#     target='img/default/station_master/numbers/event2_patron_mark.png')
+#     target='img/default/overall/klan.png')
 
 # cr_station_master_img()
 
