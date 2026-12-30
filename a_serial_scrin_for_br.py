@@ -1,7 +1,8 @@
 import os
 
-import baza.paths_img
 import os_action
+import baza.paths_img
+import baza
 import tools.color_text as c_t
 import find_img
 import fun
@@ -148,7 +149,7 @@ def cr_station_master_img():
         'img/default/station_master/numbers/event2_patron_mark.png': (431, 353, 16, 16),
         'img/default/station_master/numbers/event2_xp_mark.png': (486, 353, 16, 16),
 
-        'img/default/station_master/numbers/colon.png': (306, 356, 4, 16, ),
+        'img/default/station_master/numbers/colon.png': (306, 356, 4, 16,),
         'img/default/station_master/any/meat.png': (-400, -64, 150, 30),
     }
     name_create_img = 'img/default/station_master/numbers/event2_patron_mark.png'
@@ -232,8 +233,8 @@ def cr_other_img():
         'img/default/station_master/numbers/event_xp_mark.png': (486, 263, 16, 16, find_img.find_station_master()),
         'img/default/station_master/numbers/event2_xp_mark.png': (486, 353, 16, 16, find_img.find_station_master()),
         'img/default/station_master/numbers/patron_mark.png': (409, 352, 19, 19, find_img.find_station_master()),
-        'img/default/station_master/any/meat.png':(-400, -64, 150, 30, find_img.find_close()),
-        p_i.close_png: (0, 0, 0, 0,find_img.find_scroll_down() )
+        'img/default/station_master/any/meat.png': (-400, -64, 150, 30, find_img.find_close()),
+        p_i.close_png: (0, 0, 0, 0, find_img.find_scroll_down())
     }
     name_create_img = 'img/default/overall/klan.png'
     pos_start = img_dict[name_create_img][4]
@@ -277,10 +278,11 @@ def cr_arena_img():
     """
     # test_img = 'заглушка'
     img_dict = {
-        'img/arena/overall/hall_of_glory_icon.png': (592, -58, 50, 47, (), find_img.find_info()),
-        'img/arena/overall/hall_of_glory_tabl.png': (-521, -534, 142, 31, (), find_img.find_close()),
-        'img/arena/overall/attack.png': (423, 96, 46, 46, (), find_img.find_hall_of_glory_tabl()),
-        baza.paths_img.scroll_down_png: (478, 424, 24, 33, (), find_img.find_hall_of_glory_tabl()),
+
+        baza.path_img_arena.hall_of_glory_icon_png: (592, -58, 50, 47, (), find_img.find_info()),
+        baza.path_img_arena.hall_of_glory_tabl_png: (-521, -534, 142, 31, (), find_img.find_close()),
+        baza.path_img_arena.choice_of_the_attacked_png: (423 + 90, 96, 46, 46, (), find_img.find_hall_of_glory_tabl()),
+        baza.path_img_arena.scroll_down_png: (478, 424, 24, 33, (), find_img.find_hall_of_glory_tabl()),
         'img/arena/overall/scroll_up.png': (477, 84, 24, 33, (), find_img.find_hall_of_glory_tabl()),
         'img/arena/overall/arena_tabl.png': (-436, -505, 84, 30, (), find_img.find_close()),
         'img/arena/overall/hero_vs_opponent.png': (-432, -84, 262, 56, (), find_img.find_close()),
@@ -291,7 +293,7 @@ def cr_arena_img():
     }
     test_img = p_i.token_png
 
-    key = baza.paths_img.scroll_down_png
+    key = baza.paths_img.choice_of_the_attacked_png
     pos_start = img_dict[key][5]
     # показать привязку
     # fun.Mouse.move(pos=pos_start, speed=1)
@@ -505,9 +507,10 @@ def event_entry_img():
     return
 
 
-# os_action.rename_file(
-#     sours=p_i.token_png,
-#     target='img/default/overall/klan.png')
+os_action.rename_file(
+    sours=p_i.token_png,
+    target=baza.path_img_arena.choice_of_the_attacked_png
+)
 
 # cr_station_master_img()
 

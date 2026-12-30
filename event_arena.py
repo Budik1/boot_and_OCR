@@ -1,9 +1,10 @@
 from time import sleep
 
+import baza.paths_img
 import fun
 import find_img
 import heroes
-# import os_action
+import os_action
 import tools
 import solid_memory
 import station_master
@@ -12,6 +13,14 @@ from baza import baza_paths as b_p
 from tools import color_text as c_t
 from baza import variables as var
 
+# короткий_снимок
+short_image = 43
+# длинный_снимок
+long_image = 74
+# вертикальное_смещение
+vertical_displacement = 2
+# горизонтальное_смещение
+horizontal_displacement = 9
 
 def get_ful_region_arena_tabl():
     """
@@ -27,7 +36,7 @@ def get_ful_region_arena_tabl():
     width_arena, height_arena = fun.distance(pos_upper=point_hall, pos_lower=pos_close)
     x, y = point_hall
     region_x = x - int(width_arena / 8.4)  #
-    region_y = y + int(height_arena / 5.8)  #
+    region_y = y + int(height_arena / 6.2)  # 5.8
     region_width = width_arena + int(width_arena / 5.6)  # с увеличением числа уменьшается (5.6 - 530)
     region_height = height_arena - int(height_arena / 3.284)  # с увеличением числа увеличивается (3.284 - 360)
     full_region = (region_x, region_y, region_width, region_height)
@@ -42,7 +51,7 @@ def get_height_line(*, full_region_arena):
     :return:
     """
     fun.log_with_caller(message='a')
-    qty_lines = 6
+    qty_lines = 7
     x, y, width_full, height_full = full_region_arena
     #  высота строки таблицы
     height_line = int(height_full / qty_lines)
@@ -64,16 +73,21 @@ def hall_is_open():
     return hall
 
 
+def close_hall():
+    pos_close = find_img.find_close()
+    tools.Mouse.move_to_click(pos_click=pos_close, speed=0.05)
+
+
 def create_img_arena_object():
+    """
+    Создание фото в [temp].
+    Определение героя.
+    Сохранить файл по новому адресу.
+    """
     """Создаёт скрин arena_object из зала славы. Объект должен быть в верхней строке списка """
     fun.log_with_caller(message='a')
     qty_segment = 106  # 265
-    # Определяю героя
-    fun.selection_hero(show_name=False)
-    # Получение пути для сохранения скрина противника
-    path_img = b_p.arena_object
-    hero_name = heroes.Activ.name_for_file_
-    path_hero_img = f'{path_img}{hero_name}/'
+
     # # ориентир на зал славы
     # Получение размеров таблицы
     full_arena_region = get_ful_region_arena_tabl()
@@ -84,16 +98,31 @@ def create_img_arena_object():
     segment = int(full_arena_region[2] / qty_segment)
     # Создание картинки атакуемого персонажа
     # смещение внутри региона верхней левой точки на параметры (с увеличением смещение увеличивается)
-    tune_x_obj = segment * 9  # 5*9=45 2*22=44
-    tune_y_obj = segment  # 5 2*2=4
+    tune_x_obj = segment * horizontal_displacement
+    tune_y_obj = segment
     # смещение внутри региона правой нижней точки на параметр (с увеличением размер уменьшается)
-    tune_s_obj = segment * 43
-    tune_s_ar_obj = segment * 74
-    tune_v_obj = segment * 2
-    fun.foto_pos(f'{path_hero_img}object.png', region_line1,
+    tune_s_obj = segment * short_image
+    tune_s_ar_obj = segment * long_image
+    tune_v_obj = segment * vertical_displacement
+    # создание снимков
+    fun.foto_pos(name_img=baza.paths_img.token_png, region=region_line1,
                  tune_x=tune_x_obj, tune_y=tune_y_obj, tune_s=tune_s_obj, tune_v=tune_v_obj)
-    fun.foto_pos(name_img=f'{path_hero_img}arena_object.png', region=region_line1,
-                 tune_x=tune_x_obj, tune_y=tune_y_obj, tune_s=tune_s_ar_obj, tune_v=tune_v_obj)
+    fun.foto_pos(name_img=baza.paths_img.token1_png, region=region_line1,
+                              tune_x=tune_x_obj, tune_y=tune_y_obj, tune_s=tune_s_ar_obj, tune_v=tune_v_obj)
+
+    # Определяю героя
+    close_hall()
+    fun.selection_hero(show_name=False)
+    # Получение пути для сохранения скрина противника
+    path_img = b_p.arena_object
+    hero_name = heroes.Activ.name_for_file_
+    path_hero_img = f'{path_img}{hero_name}/'
+    os_action.rename_file(target=f'{path_hero_img}object.png',
+                          sours=baza.paths_img.token_png,
+                          ask_dialog=False)
+    os_action.rename_file(target=f'{path_hero_img}arena_object.png',
+                          sours=baza.paths_img.token1_png,
+                          ask_dialog=False)
 
     print('фото сделано')
     fun.log_with_caller(message='e')
@@ -112,8 +141,6 @@ def kill():
 
     print(f"боёв {heroes.Hero.get_arena_count(heroes.Activ.hero_activ)}, побед {vict_in_arena}, следующий..")
     while boy_in_arena < 101:
-        # Проверка на смену героя
-        # fun.selection_hero(show_name=True)
         # ориентир на зал славы
         pos_or_v = fun.find_link_hall_of_glory()
         tools.Mouse.move_to_click(pos_click=pos_or_v, z_p_k=0.3, message='открыть зал славы')  # открыть зал славы
@@ -121,9 +148,6 @@ def kill():
         ful_region = get_ful_region_arena_tabl()
         height_line = get_height_line(full_region_arena=ful_region)
         region_line1 = ful_region[0], ful_region[1], ful_region[2], height_line
-        # os_action.create_folder(path=b_p.img_token)
-        # fun.foto_pos(name_img=(b_p.img_token + 'token.png'), region=region_line1)
-
         arena_object = find_img.find_arena_object(region=region_line1,
                                                   hero=heroes.Hero.get_name_id(heroes.Activ.hero_activ))
         arena_object_region = region_line1
@@ -145,8 +169,6 @@ def kill():
         else:
             search_vector = "down"
         while arena_object is None:
-            # scroll_up = find_img.find_scroll_up()
-            # scroll_down = find_img.find_scroll_down()
             region = region_line1
             # Если не найден раньше ищем со смещением списка в начало
             if not arena_object and search_vector == 'up':

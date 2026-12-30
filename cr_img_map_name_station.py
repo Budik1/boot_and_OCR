@@ -28,7 +28,7 @@ def cr_img_map_name():
         'img/default/tonelli/map_item/k_Pr-kt_Vernadskogo.png': (46, 517, 200, 32),
         'img/default/tonelli/map_item/k_Frunze.png': (45, 373, 120, 32, 'с Парк-кр'),
         'img/default/tonelli/map_item/k_Kropotkin.png': (140, 235, 145, 32),
-        'img/default/tonelli/map_item/k_Park_ganza.png': (-60, 334, 113, 32, 'с Парк-кр'),
+        'img/default/tonelli/map_item/k_Park_ganza.png': (-60, 334, 140, 32, 'с Парк-кр'),
         'img/default/tonelli/map_item/k_Park_kr.png': (-60, 273, 113, 32, 'с фрунзе'),
         'img/default/tonelli/map_item/k_Kiev.png': (-7, 179, 98, 32, 'с Парк-г'),
         'img/default/tonelli/map_item/k_Kiev_a.png': (-43, 327, 90, 32, 'с Киевской'),
@@ -43,7 +43,7 @@ def cr_img_map_name():
         'img/default/tonelli/map_item/k_Tver.png': (-20, 100, 86, 32, 'с  Teatr', ['Pushkin', 'Chekhov', 'Teatr']),
         'img/default/tonelli/map_item/k_Novokuznec.png': (316, 488, 86, 32, 'с Teatr',
                                                           ['Teatr', 'Tretyakov', 'Pavelec']),
-        'img/default/tonelli/map_item/k_Tretyakov.png': (130, 271 + 131, 86, 32, 'с Novokuznec'),
+        'img/default/tonelli/map_item/k_Tretyakov.png': (77, 271 + 36, 86, 32, 'с Novokuznec'),
         'img/default/tonelli/mark_sever.png': (144, 27, 50, 32),
         'img/default/tonelli/mark_yug.png': (144, 487, 50, 32),
         'img/default/tonelli/map_item/k_Kuzneckiy.png': (332, 257, 86, 32, 'с Pushkin'),
@@ -61,7 +61,7 @@ def cr_img_map_name():
     ask1 = input('Задавать все вопросы? (y/n) :')
     test_img = 'img/temp/token.png'
     path_img = b_p.map_item
-    name_create_img = f'{path_img}k_Kiev_a.png'
+    name_create_img = f'{path_img}k_Park_ganza.png'
     print()
     print(name_create_img)
     print()
@@ -123,7 +123,6 @@ def cr_name_id_station():
         'img/default/tonelli/id_stations/s_Park_ganza.png',
         'img/default/tonelli/id_stations/s_Park_kr.png',
         'img/default/tonelli/id_stations/s_Frunze.png',
-        'img/default/tonelli/id_stations/s_Pr-kt_Vernadskogo.png',
         'img/default/tonelli/id_stations/s_Novokuznec.png',
         'img/default/tonelli/id_stations/s_Teatr.png',
         'img/default/tonelli/id_stations/s_Tver.png',
@@ -151,6 +150,8 @@ def cr_name_id_station():
 
         'img/default/tonelli/id_stations/s_Sport.png',
         'img/default/tonelli/id_stations/s_Univer.png',
+
+        'img/default/tonelli/id_stations/s_Pr-kt_Vernadskogo.png',
     ]
     l = ['s_Pr-kt_Vernadskogo', 's_Univer', 's_Sport', 's_Frunze',
          's_Park_kr', 's_Park_ganza', 's_Kiev', 's_Kiev_a',
@@ -361,14 +362,14 @@ def check_k_img():
 
 def rename():
     tar = input('target=')
-    os_action.rename_file(sours='img/temp/token2.png',
+    os_action.rename_file(sours='img/temp/token.png',
                           target=tar)
 
 
-# cr_img_map_name()
+cr_img_map_name()
 # entry_img()
 
-cr_name_id_station()
+# cr_name_id_station()
 # rename()
 
 # check_img(name='img/default/tonelli/id_stations/s_Tver.png')

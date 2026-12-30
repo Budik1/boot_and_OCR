@@ -1,17 +1,33 @@
-Станции проверены через tempo.info():
-                            id  map
-Киевская А                +   +
-Киевская                    +   +
-ст. Парк культуры(Г)        +   +
-ст. Парк культуры(КР)       +   ст. Фрунзенская, ст. Парк культуры(Г), ст. Кропоткинская
-ст. Фрунзенская             +   +
-ст. Коммунистическая        +   +
-ст. Университет             +   +
-ст. Пр-кт Вернадского       +   +
-ст. Кропоткинская           +   +
-ст. Библиотека им. Ленина   +   +
-ст. Полянка                 +   +
-ст. Боровицкая              +   +
-ст. Полянка                 +   +
-ст. Чеховская               +   +
-ст. Цветной бульвар         +   +
+345_bullets
+345_bullets
+345_bullets
+
+690_bullets
+690_bullets
+690_bullets
+690_bullets
+
+1035_bullets
+1035_bullets
+1035_bullets
+
+cp_2_lieutenant
+cp_4_colonel
+cp_3_captain
+
+Christmas_tree_star
+Christmas_tree_star
+Christmas_tree_ball
+Christmas_tree_garland
+1feed
+2feed
+3feed
+4feed
+5feed
+6feed
+7feed
+8feed
+9feed
+10feed
+11feed
+12feed

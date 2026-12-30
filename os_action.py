@@ -137,13 +137,23 @@ def deleting_empty_folders(path='temp_pack'):
     print()
 
 
-def rename_file(*, sours, target):
-    ask = input(f'{target} заменить? (y/n) :')
+def rename_file(*, sours, target, ask_dialog=True):
+    """
+    :param sours: исходный
+    :param target:
+    :param ask_dialog:
+
+    """
+    if ask_dialog:
+        ask = input(f'{target} заменить? (y/n) :')
+    else:
+        ask = 'y'
     if ask == 'y':
         ff = check_folder_or_file(my_path=target)
         if ff:
             os.remove(target)
         os.rename(sours, target)
-        print('Изменения внесены.')
+        if ask_dialog:
+            print('Изменения внесены.')
     else:
         print('Изменений не внесено.')

@@ -237,10 +237,10 @@ def events_tunnel(name_st, st_id_file):
         fun.my_log_file(f'id_st = {id_st}')
 
     fun.my_log_file(name_st)
-    # поиск и подсчет количества подарков
-    pos_gift = event_gifts()
     # указать на id станции
     tools.Mouse.move(pos=id_st, speed=0.2)
+    # поиск и подсчет количества подарков
+    pos_gift = event_gifts()
     fun.my_log_file(f'pos_gift = {pos_gift}')
     if pos_gift:
         # Hero.app_gifts(Activ.hero_activ)
