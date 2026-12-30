@@ -1,6 +1,6 @@
 from time import sleep
 
-import baza.paths_img
+import baza
 import fun
 import find_img
 import heroes
@@ -9,9 +9,6 @@ import tools
 import solid_memory
 import station_master
 
-from baza import baza_paths as b_p
-from tools import color_text as c_t
-from baza import variables as var
 
 # короткий_снимок
 short_image = 43
@@ -21,6 +18,8 @@ long_image = 74
 vertical_displacement = 2
 # горизонтальное_смещение
 horizontal_displacement = 9
+# количество_строк
+number_of_lines = 6
 
 def get_ful_region_arena_tabl():
     """
@@ -114,7 +113,7 @@ def create_img_arena_object():
     close_hall()
     fun.selection_hero(show_name=False)
     # Получение пути для сохранения скрина противника
-    path_img = b_p.arena_object
+    path_img = baza.baza_paths.arena_object
     hero_name = heroes.Activ.name_for_file_
     path_hero_img = f'{path_img}{hero_name}/'
     os_action.rename_file(target=f'{path_hero_img}object.png',
@@ -154,9 +153,9 @@ def kill():
         tools.Mouse.move(pos=arena_object, message='действие1')
         # Построчный поиск без смещения
         if arena_object is None:
-            _it = 0
+            _it = 1
             x, y, sh, v = region_line1
-            while arena_object is None and _it <= 5:  # поиск в шести регионах без смещения списка
+            while arena_object is None and _it <= number_of_lines:  # поиск в шести регионах без смещения списка
                 _it += 1
                 y += height_line
                 region_next = (x, y, sh, v)
@@ -223,14 +222,14 @@ def kill():
         res = station_master.enemy_battle(0.4,
                                           arena=True,
                                           add_up=False,
-                                          dog_activ=var.Parameters.pet_active)
+                                          dog_activ=baza.variables.Parameters.pet_active)
         if res == "победа":
             vict_in_arena += 1
             heroes.Hero.app_arena_victory_count(heroes.Activ.hero_activ)
-            result_text = c_t.tc_yellow(F"победа,{vict_in_arena}")
+            result_text = tools.color_text.tc_yellow(F"победа,{vict_in_arena}")
             solid_memory.save_all_state_config_json(info=False)
         else:
-            result_text = c_t.tc_red("поражение")
+            result_text = tools.color_text.tc_red("поражение")
         boy_in_arena = heroes.Hero.get_arena_count(heroes.Activ.hero_activ)
         print(f"боёв {heroes.Hero.get_arena_count(heroes.Activ.hero_activ)}, {result_text}, следующий..")
         fun.find_link_hall_of_glory()
