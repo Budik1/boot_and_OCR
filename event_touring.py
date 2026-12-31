@@ -49,17 +49,13 @@ def bypass_len():
     location_station = fun.loc_now()
 
     bypass_set_temp = heroes.Hero.get_bypass_set(heroes.Activ.hero_activ)
-    # print(bypass_set_temp)
     if bypass_set_temp:
         bypass_temp = list(bypass_set_temp)
-        # print(bypass_temp)
     else:
         bypass_temp = []
-        # print(bypass_temp)
 
     bypass_temp.append(location_station[0])
     bypass = set(bypass_temp)
-    # print(len(bypass))
     heroes.Hero.set_bypass_set(heroes.Activ.hero_activ, value_set=bypass)
     fun.log_with_caller(message='e')
     return
@@ -80,11 +76,8 @@ def event_gifts():
     if pos_gift:
         Hero.app_gifts(Activ.hero_activ)
         solid_memory.save_all_state_config_json(info=False)
-        # print(name_st, ' подарков ' , Hero.get_qty_gift(Activ.hero_activ))
-        # x, y = pos_gift
         tools.Mouse.move(pos=pos_gift, speed=0.5, message='подарок найден')
         tools.Mouse.left_click(pos=pos_gift, message=f'открыть подарок {pos_gift=}')
-        # sleep(1 * 2)
         close = find_img.find_close()
         # если тормозит отрисовка, ожидает появление кнопки "закрыть"
         it = 0
@@ -93,12 +86,9 @@ def event_gifts():
             sleep(1)
             close = find_img.find_close()
             print(it, 'поиск закрыть в подарках')
-        # print(close)
         # Создание имени
         name_file_date_time = tools.date_and_time_in_name_file()
-        # name_crop_img = fun.date_time_now()
         name_her = Hero.get_name_id(Activ.hero_activ)
-        # name_img = f'img/tonelli/loot_gift_box/big/{name_her}/{date_time}.png'
         name_img = f'{b_p.loot_gift_box}/big/buf/{name_file_date_time}.png'
         # проверить наличие
         name_loot = tools.gift_station_service.check_loot(name_hero_dir=name_her)
@@ -124,11 +114,9 @@ def event_gifts():
                 phrase = translate(world=name_loot)
             tools.sounds.say_txt(str(phrase))
 
-        # a_serial_scrin_for_pm.cr_other_img(name_create_img=name_img)
         tools.Mouse.move(pos=close, speed=1,  message='нажал закрыть окно "подарок"')
         tools.Mouse.left_click(pos=close,  message='нажал закрыть окно "подарок"')
 
-        print(c_t.tc_green('touring.event_gifts выход'))
     fun.log_with_caller(message='e')
     return pos_gift
 
@@ -140,7 +128,6 @@ def open_map():
     location_station = fun.loc_now()
 
     fun.my_log_file(f'выход из {location_station[0]}')
-    # print(color_text.tc_cyan(f'выход из {location_station[0]}'))
     # получение координат
     if location_station[0] == 'ст. Тургеневская':
         pos_or1 = fun.find_link_klan()
@@ -152,9 +139,6 @@ def open_map():
         pos_or1 = find_img.find_info()
         while not pos_or1:
             pos_or1 = find_img.find_info()
-            #
-            # print(f"{pos_or1=}")
-        # print(f"{b_d.caliber_percent=}")
         x = pos_or1[0] + (302 * b_d.caliber_percent)
         y = pos_or1[1] + (180 * b_d.caliber_percent)
         pos_run_out = x, y
@@ -165,9 +149,6 @@ def open_map():
     station_exit = find_img.find_station_exit()
     while not station_exit:
         station_exit = find_img.find_station_exit()
-    # print()
-    # print(f'{station_exit=}')
-    # print()
     tools.Mouse.move(pos=station_exit, speed=0.1)
 
     fun.log_with_caller(message='e')
@@ -181,16 +162,12 @@ def events_tunnel(name_st, st_id_file):
     :param st_id_file: имя файла ID станции
     """
     fun.log_with_caller(message='a')
-
     fun.selection_hero(show_name=False)
-
     dog_activ = True
     id_st = find_img.find_img(path_img=st_id_file)
     info = find_img.find_info()
 
     fun.my_log_file(f'{info=}, {id_st=}')
-    # parking = fun.pos_parking()
-    # tools.Mouse.move(pos=parking,  message='убрать указатель с поля в ожидании событий')
     while not id_st:
         fun.close_popup_window()
         post = find_img.find_post()
@@ -198,8 +175,6 @@ def events_tunnel(name_st, st_id_file):
         fun.my_log_file(f'skip_battle = {skip_battle}')
         if skip_battle:
             station_master.enemy_battle(1, add_up=True, tour=True, dog_activ=dog_activ)  # вызов обработки события
-            # parking = fun.pos_parking()
-            # tools.Mouse.move(pos=parking,  message='убрать указатель с поля в ожидании событий')
         if post:
             fun.my_log_file(f'post = {post}')
             tools.Mouse.move(pos=post, speed=0.2,  message='Пост обнаружен')
@@ -210,21 +185,14 @@ def events_tunnel(name_st, st_id_file):
                 fun.my_log_file(f'entry = {entry}')
                 tools.Mouse.move_to_click(pos_click=entry, speed=0.2, z_p_k=0.1,
                                           message='войти на станцию')
-                # parking = fun.pos_parking()
-                # tools.Mouse.move(pos=parking, speed=0.5, show=True,
-                #                  message='убрать указатель с поля, после входа на станцию')
                 entry = find_img.find_entry_station()
                 while entry:
                     entry = find_img.find_entry_station()
             else:
                 if attack:
-                    # dog_activ = False
                     fun.my_log_file(f'attack = {attack}')
                     tools.Mouse.move_to_click(pos_click=attack, speed=0.2, z_p_k=0.1,
                                               message='атака поста')
-                    # parking = fun.pos_parking()
-                    # tools.Mouse.move(pos=parking, speed=0.5, show=True,
-                    #                  message='убрать указатель с поля, после атаки поста')
                     attack = find_img.find_tonelli_attack()
                     while attack:
                         attack = find_img.find_tonelli_attack()
@@ -239,7 +207,6 @@ def events_tunnel(name_st, st_id_file):
     pos_gift = event_gifts()
     fun.my_log_file(f'pos_gift = {pos_gift}')
     if pos_gift:
-        # Hero.app_gifts(Activ.hero_activ)
         print(name_st, ' подарков ', Hero.get_qty_gift(Activ.hero_activ))
     else:
         print(name_st)  # название станции
@@ -263,7 +230,6 @@ def poisk(search_object: str, param_confidence: float = 0.99) -> tuple[Point, fl
         param_confidence -= 0.01
         print('в поиске станции confidence=', param_confidence)
         pos_search = find_img.find_img_param(path_name=search_object, confidence=param_confidence)
-        # print(pos_search)
     fun.log_with_caller(message='e')
     return pos_search, param_confidence
 
@@ -280,11 +246,8 @@ def traffic_on_the_map(stan: list) -> None:
     open_map()
     # sleep(1 * 2)
     ev_map = stan[3]
-    # print(ev_map, stan[0])
     fun.my_log_file(f'ev_map = {ev_map}')
-    # find_img.find_name_param
     next_station = find_img.find_img_param(path_name=stan[1], confidence=0.84)
-    # q = input('Next')
     fun.my_log_file(f'pos_stan = {next_station}, stan[1] = {stan[1]}')
     if ev_map == 'стрелка север' and next_station is None:
         pos_click = find_img.find_mark_sever()
@@ -294,18 +257,15 @@ def traffic_on_the_map(stan: list) -> None:
         pos_click = find_img.find_mark_sever()
         fun.my_log_file(f'pos_click = {pos_click}, нажал на стрелку "север"')
         tools.Mouse.move_to_click(pos_click=pos_click, speed=0.1, z_p_k=0.1)
-        # sleep(1)
     elif ev_map == 'стрелка юг' and next_station is None:
 
         pos_click = find_img.find_mark_yug()
-        print(pos_click)
         fun.my_log_file(f'pos_click = {pos_click}, нажал на стрелку "юг"')
         tools.Mouse.move_to_click(pos_click=pos_click, speed=0.1, z_p_k=0.1)
 
         pos_click = find_img.find_mark_yug()
         fun.my_log_file(f'pos_click = {pos_click}, нажал на стрелку "юг"')
         tools.Mouse.move_to_click(pos_click=pos_click, speed=0.1, z_p_k=0.1)
-        # sleep(1)
     next_station = find_img.find_img(path_img=stan[1])
     confidence_poisk = 0.9
     if next_station:
@@ -342,15 +302,10 @@ def move_to_target(*, target_point, rapport=True):
     fun.log_with_caller(message='a')
     # определяю героя
     her = fun.selection_hero()  #
-    # while not her:
-    #     close = find_img.find_close()
-    #     tools.Mouse.move_to_click(pos_click=close)
-    #     her = fun.selection_hero()
     if not her:
         print(c_t.tc_yellow('Этот НИКТО никуда не пойдет)))'))
         return
     home_location = Hero.get_home_location(Activ.hero_activ)
-    # print(home_location)
     if home_location == 'бомж':
         print('Милок, не уходи со станции.. Память отшибет - заблудишься. Лучше документик сделай. '
               'Тебе тогда хоть подскажут.. ')
@@ -358,7 +313,6 @@ def move_to_target(*, target_point, rapport=True):
 
     # получаю локацию старта
     start_point = fun.loc_now()[0]
-    # print(f'{start_point=}')
     if start_point == 'станция не опознана':
         fun.push_close()
         start_point = fun.loc_now()[0]
@@ -375,7 +329,6 @@ def move_to_target(*, target_point, rapport=True):
     if start_point != 'станция не опознана':
         route_list = create_route_list(start=start_point, stop=target_point)
     else:
-        # print(f'{start_point=}')
         print(c_t.tc_red('no start_point'), f'{start_point=}')
         return
 
@@ -412,10 +365,8 @@ def extraction_name_in_list(*, value: list) -> list:
     fun.log_with_caller(message='a')
     list_name = []
     for name in value:
-        # list_name.append(extraction_name(variable=name))
         list_name.append(name[0])
         # Перебирая полученный список пишет названия станций.
-        # print(extraction_name(variable=name))
     fun.log_with_caller(message='e')
     return list_name
 
@@ -453,7 +404,6 @@ def create_route_list(*, start: str, stop: str) -> list:
 
     # если старт и стоп в одном списке
     if road_start_point == road_stop_point:
-        # print('на одной дороге')
         path_list = road_start_point
         start_index = path_list.index(start)
         stop_index = path_list.index(stop)
@@ -495,7 +445,6 @@ def create_route_list(*, start: str, stop: str) -> list:
 
         # если старт и стоп в непересекающихся списках
         else:
-            # print('дорога имеет больше одного перекрестка')
             crossroad1 = list(set(road_start_point) & set(grand_road))[0]
             crossroad2 = list(set(road_stop_point) & set(grand_road))[0]
             index_point_start_road = road_start_point.index(start)
