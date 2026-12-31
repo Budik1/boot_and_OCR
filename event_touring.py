@@ -244,7 +244,6 @@ def traffic_on_the_map(stan: list) -> None:
     """
     fun.log_with_caller(message='a')
     open_map()
-    # sleep(1 * 2)
     ev_map = stan[3]
     fun.my_log_file(f'ev_map = {ev_map}')
     next_station = find_img.find_img_param(path_name=stan[1], confidence=0.84)
@@ -288,7 +287,6 @@ def travel(path_list: list) -> None:
     fun.log_with_caller(message='a')
     for it in range(len(path_list)):
         k = it % len(path_list)
-
         traffic_on_the_map(path_list[k])
     fun.log_with_caller(message='e')
     return
@@ -500,7 +498,6 @@ def for_wilds():
     """
 
     fun.log_with_caller(message='a')
-
     fun.my_log_file('touring.for_wilds')
     fun.push_close_all_()
     hero = fun.selection_hero(show_name=False)
