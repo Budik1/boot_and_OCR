@@ -5,5 +5,6 @@ from .mouse import *
 from .tools import *
 
 from . import sounds
+from . import gift_station_service
 from . import color_text
 from . import img_processing

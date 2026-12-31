@@ -1,6 +1,5 @@
-from time import sleep, time
 from typing import Any
-
+from time import sleep, time
 from pyscreeze import Point
 
 import fun
@@ -11,12 +10,9 @@ import station_master
 import tools
 import find_img
 
-from t import gift_station_service
-
 from tools import color_text as c_t
 from baza import baza_dannyx as b_d
 import baza.baza_paths as b_p
-from baza.baza_paths import actual_caliber_folder
 from heroes import Hero, Activ
 
 
@@ -105,11 +101,11 @@ def event_gifts():
         # name_img = f'img/tonelli/loot_gift_box/big/{name_her}/{date_time}.png'
         name_img = f'{b_p.loot_gift_box}/big/buf/{name_file_date_time}.png'
         # проверить наличие
-        name_loot = gift_station_service.check_loot(name_hero_dir=name_her)
+        name_loot = tools.gift_station_service.check_loot(name_hero_dir=name_her)
         if not name_loot:
             tools.sounds.say_txt('содержимое не опознано')
-            gift_station_service.cr_box_loot_img(name_create_img=name_img)
-            gift_station_service.tenderloin(name_fold=name_her, name_crop_img=name_file_date_time)
+            tools.gift_station_service.cr_box_loot_img(name_create_img=name_img)
+            tools.gift_station_service.tenderloin(name_fold=name_her, name_crop_img=name_file_date_time)
         elif name_loot.count('-') >= 3:
             pass
         elif len(name_loot) > 3:

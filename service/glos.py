@@ -1,5 +1,6 @@
 import cr_img_dva
-from t import gift_station_service, a_pil_image, img_crop1
+from t import a_pil_image, img_crop1
+from tools import gift_station_service
 
 glo = {
     'создание полной картинки заданий': cr_img_dva.arial_task(),

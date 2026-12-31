@@ -310,10 +310,11 @@ def collecting_gifts_at_stations():
     minutes = int(finish_time // 60)  # количество минут
     seconds = round((finish_time % minutes), 2)
     print('Потрачено время', minutes, 'минут', seconds, 'сек.')
+    print()
 
-    list_loot_gift = heroes.Hero.get_loot_touring(heroes.Activ.hero_activ)
-    for i in list_loot_gift:
-        print(i)
+    lst_loot = heroes.Hero.get_loot_touring(heroes.Activ.hero_activ)
+    tools.gift_station_service.loot_info(lst=lst_loot)
+
 
 
 def changeColor(*, her_active):

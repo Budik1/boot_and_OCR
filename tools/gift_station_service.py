@@ -89,3 +89,37 @@ def check_loot(*, name_hero_dir):
             break
     return name_img_
 
+
+def loot_info(*, lst):
+    lst_loot = lst
+    lst_loot.sort()
+    lst_loot_copy = lst_loot.copy()
+    lst_bul = []
+    lst_feed = []
+    lst_cp = []
+    lst_hcr_collect = []
+    for index in range(len(lst_loot)):
+        if lst_loot[index] == 'feed':
+            lst_feed.append(lst_loot[index])
+            lst_loot_copy.remove(lst_loot[index])
+        if 'bul' in lst_loot[index]:
+            lst_bul.append(lst_loot[index])
+            lst_loot_copy.remove(lst_loot[index])
+        if 'cp' in lst_loot[index]:
+            lst_cp.append(lst_loot[index])
+            lst_loot_copy.remove(lst_loot[index])
+        if 'Chr' in lst_loot[index]:
+            lst_hcr_collect.append(lst_loot[index])
+            lst_loot_copy.remove(lst_loot[index])
+
+
+    b_1035 = lst_bul.count('1035_bullets')
+    b_690 = lst_bul.count('690_bullets')
+    b_345 = lst_bul.count('345_bullets')
+    b_all = 1035 * b_1035 + 690 * b_690 + 345 * b_345
+    print('пули', b_all)
+    print('корм', lst_feed.count('feed') * 3)
+    print('погоны', len(lst_cp), 'шт')
+    print( 'новогодняя коллекция', len(lst_hcr_collect), 'шт')
+    print(lst_loot_copy)
+

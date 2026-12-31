@@ -260,7 +260,8 @@ class Hero:
             'energy_spent_searching_for_white_rats': self.energy_spent_searching_for_white_rats,
             'xp_in_level': self.xp_in_level,
             'value_xp_in_day': self.level_duration_in_days,
-            'collect_xp': self.collect_xp
+            'collect_xp': self.collect_xp,
+            'loot_touring':self.loot_touring,
         }
         hero_id = Hero.get_id(self)
         list_all_state[hero_id] = data_to_save
@@ -289,6 +290,7 @@ class Hero:
             self.energy_count_today = loaded_data.get('energy_count_today_k', 0)
             self.wild_activ = loaded_data.get('wild_activ_k', 0)
             self.holiday_gift = loaded_data.get('holiday_gift_k', 0)
+            self.loot_touring = loaded_data.get('loot_touring', [])
         else:
             Activ.result_load = c_t.tc_blue('даты не совпадают, смена суток')
         return
